@@ -7,15 +7,16 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class PerabotController extends Controller
 {
-    private const DISK = 'public';
-    private const FOLDER = 'perabot';
+    /** Foto disimpan di public/images/perabot supaya ikut ter-commit */
+    private const FOLDER = 'images/perabot';
 
-    /** Read: daftar data (DataTables) */
+    // ---------------- CRUD ----------------
+
     public function index(): View
     {
         $perabots = Perabot::latest('id_perabot')->get();
@@ -23,13 +24,11 @@ class PerabotController extends Controller
         return view('admin.perabot.index', compact('perabots'));
     }
 
-    /** Create: form tambah */
     public function create(): View
     {
         return view('admin.perabot.create');
     }
 
-    /** Create: simpan data */
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validated($request, isCreate: true);
@@ -40,13 +39,11 @@ class PerabotController extends Controller
         return $this->kembali('Data perabot berhasil ditambahkan.');
     }
 
-    /** Update: form edit */
     public function edit(Perabot $perabot): View
     {
         return view('admin.perabot.edit', compact('perabot'));
     }
 
-    /** Update: simpan perubahan */
     public function update(Request $request, Perabot $perabot): RedirectResponse
     {
         $data = $this->validated($request, isCreate: false);
@@ -67,7 +64,6 @@ class PerabotController extends Controller
         return $this->kembali('Data perabot berhasil diperbarui.');
     }
 
-    /** Delete */
     public function destroy(Perabot $perabot): RedirectResponse
     {
         $this->hapusGambar($perabot->gambar);
@@ -76,7 +72,6 @@ class PerabotController extends Controller
         return $this->kembali('Data perabot berhasil dihapus.');
     }
 
-    /** Export laporan PDF */
     public function exportPdf(): Response
     {
         return Pdf::loadView('admin.perabot.pdf', [
@@ -94,15 +89,28 @@ class PerabotController extends Controller
         return redirect()->route('admin.perabot.index')->with('success', $pesan);
     }
 
+    /** Simpan foto ke public/images/perabot, kembalikan NAMA FILE saja */
     private function simpanGambar(Request $request): string
     {
-        return $request->file('gambar')->store(self::FOLDER, self::DISK);
+        $file = $request->file('gambar');
+        $nama = Str::uuid() . '.' . $file->getClientOriginalExtension();
+
+        $file->move(public_path(self::FOLDER), $nama);
+
+        return $nama;
     }
 
-    private function hapusGambar(?string $path): void
+    /** Hapus foto lama (basename supaya data lama "perabot/xxx.jpg" tetap aman) */
+    private function hapusGambar(?string $nama): void
     {
-        if ($path) {
-            Storage::disk(self::DISK)->delete($path);
+        if (! $nama) {
+            return;
+        }
+
+        $path = public_path(self::FOLDER . '/' . basename($nama));
+
+        if (is_file($path)) {
+            unlink($path);
         }
     }
 
