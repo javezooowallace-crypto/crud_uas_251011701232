@@ -10,8 +10,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         :root {
-            --brand: #4f46e5;
-            --brand-dark: #3730a3;
+            --brand: #cde546;
+            --brand-dark: #8a9148;
             --page: #f8f9fc;
             --surface: #ffffff;
             --hero: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 45%, #c7d2fe 100%);
@@ -20,8 +20,8 @@
         }
 
         [data-bs-theme="dark"] {
-            --brand: #818cf8;
-            --brand-dark: #6366f1;
+            --brand: #21c8c8;
+            --brand-dark: #31c2c4;
             --page: #0f1220;
             --surface: #1a1e30;
             --hero: linear-gradient(135deg, #14172b 0%, #1c2046 45%, #2a2f6b 100%);
@@ -124,7 +124,7 @@
 <body>
     <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold text-brand" href="{{ route('home') }}"><i class="bi bi-house-heart-fill me-2"></i>RumahKu Perabot</a>
+            <a class="navbar-brand fw-bold text-brand" href="{{ route('home') }}"><i class="bi bi-house-heart-fill me-2"></i>Javezoo Perabot</a>
             <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="nav">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
@@ -148,7 +148,7 @@
 
     <footer class="py-4 mt-5">
         <div class="container d-flex flex-column flex-md-row justify-content-between small">
-            <span>&copy; {{ date('Y') }} RumahKu Perabot &mdash; UAS Rekayasa Web, Sistem Informasi UNPAM</span>
+            <span>&copy; {{ date('Y') }} Javezoo Perabot &mdash; UAS Rekayasa Web, Sistem Informasi UNPAM</span>
             <span>Dibuat dengan Laravel {{ app()->version() }}</span>
         </div>
     </footer>
