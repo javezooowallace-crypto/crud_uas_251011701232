@@ -26,11 +26,13 @@ class Perabot extends Model
     /** URL gambar (fallback ke placeholder bila belum ada gambar) */
     public function getGambarUrlAttribute(): string
     {
-        if ($this->gambar && file_exists(public_path('images/perabot/' . $this->gambar))) {
-            return asset('images/perabot/' . $this->gambar);
+        $nama = $this->gambar ? basename($this->gambar) : null;
+
+        if ($nama && file_exists(public_path('images/perabot/' . $nama))) {
+            return asset('images/perabot/' . $nama);
         }
 
-        return asset('images/placeholder.svg'); // sesuaikan dengan placeholder yang sudah kamu pakai
+        return asset('images/no-image.svg');
     }
 
     public function getHargaRupiahAttribute(): string
