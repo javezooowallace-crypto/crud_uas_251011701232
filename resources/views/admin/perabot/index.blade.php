@@ -3,6 +3,10 @@
 @section('title', 'Data Perabot Rumah Tangga')
 
 @section('content')
+@php
+$isAdmin = auth()->user()->role === 'admin';
+@endphp
+
 <div class="card">
     <div class="card-body">
 
@@ -10,6 +14,7 @@
         <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
             <h5 class="fw-bold mb-0">Data Perabot Rumah Tangga</h5>
 
+            @if ($isAdmin)
             <div class="d-flex gap-2">
                 <a href="{{ route('admin.perabot.pdf') }}" class="btn btn-danger">
                     <i class="bi bi-file-earmark-pdf me-1"></i>Export PDF
@@ -18,6 +23,7 @@
                     <i class="bi bi-plus-lg me-1"></i>Tambah Data
                 </a>
             </div>
+            @endif
         </div>
 
         {{-- Tabel data perabot --}}
@@ -27,12 +33,14 @@
                     <tr>
                         <th>No</th>
                         <th>ID Perabot</th>
-                        <th>Gambar</th>
+                        <th class="no-sort">Gambar</th>
                         <th>Nama Perabot</th>
                         <th>Bahan</th>
                         <th>Ukuran</th>
                         <th>Harga</th>
-                        <th class="text-center">Aksi</th>
+                        @if ($isAdmin)
+                        <th class="text-center no-sort">Aksi</th>
+                        @endif
                     </tr>
                 </thead>
                 <tbody>
@@ -47,6 +55,8 @@
                         <td>{{ $p->bahan }}</td>
                         <td>{{ $p->ukuran }}</td>
                         <td data-order="{{ $p->harga }}">{{ $p->harga_rupiah }}</td>
+
+                        @if ($isAdmin)
                         <td class="text-center text-nowrap">
                             <a href="{{ route('admin.perabot.edit', $p) }}" class="btn btn-sm btn-success">
                                 <i class="bi bi-pencil-square"></i> Edit
@@ -64,6 +74,7 @@
                                 </button>
                             </form>
                         </td>
+                        @endif
                     </tr>
                     @endforeach
                 </tbody>
@@ -77,10 +88,11 @@
 @push('scripts')
 <script>
     // Inisialisasi DataTables
+    // Kolom dengan class "no-sort" di <th> tidak bisa diurutkan
     $('#tabelPerabot').DataTable({
         columnDefs: [{
             orderable: false,
-            targets: [2, 7]
+            targets: 'no-sort'
         }],
         language: {
             search: 'Cari:',
@@ -97,6 +109,7 @@
     });
 
     // Konfirmasi sebelum menghapus data
+    // (form .form-delete hanya dirender untuk admin)
     $(document).on('submit', '.form-delete', function(e) {
         e.preventDefault();
 

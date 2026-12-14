@@ -92,7 +92,7 @@
 
                 <div class="alert alert-info small mt-4 mb-2">
                     <strong>Akun demo:</strong><br>
-                    Username: <code>javezoo</code> &nbsp;|&nbsp; Password: <code>password</code>
+                    admin: <code>javezoo / admin123</code> &nbsp;|&nbsp; user: <code>udinn / user123</code>
                 </div>
                 <div class="text-center"><a href="{{ route('home') }}" class="small text-decoration-none">&larr; Kembali ke beranda</a></div>
             </div>

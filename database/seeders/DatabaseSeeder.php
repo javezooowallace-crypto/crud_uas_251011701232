@@ -10,28 +10,81 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name'     => 'Administrator',
-            'username' => 'Javezoo@example.com',
-            'password' => 'admin123',   // otomatis di-hash oleh cast 'hashed'
-        ]);
+        $this->seedUsers();
+        $this->seedPerabot();
+    }
 
-        $data = [
-            ['Sofa Minimalis 3 Dudukan', 'Kayu Jati & Kain Linen',   '200 x 85 x 80 cm',  3500000],
-            ['Meja Makan Set 6 Kursi',   'Kayu Mahoni',              '160 x 90 x 75 cm',  4750000],
-            ['Lemari Pakaian 3 Pintu',   'Kayu MDF Laminasi',        '150 x 55 x 200 cm', 2850000],
-            ['Rak Buku Industrial',      'Besi Hollow & Kayu Pinus', '80 x 30 x 180 cm',  1250000],
-            ['Tempat Tidur Queen Size',  'Kayu Jati',                '160 x 200 cm',      5200000],
-            ['Meja Kerja Lipat',         'Kayu Pinus',               '100 x 50 x 75 cm',   650000],
+    private function seedUsers(): void
+    {
+        $users = [
+            [
+                'username' => 'javezoo',
+                'name'     => 'Administrator',
+                'password' => 'admin123', // otomatis di-hash oleh cast 'hashed'
+                'role'     => 'admin',
+            ],
+            [
+                'username' => 'udinn',
+                'name'     => 'User Biasa',
+                'password' => 'user123',
+                'role'     => 'user',
+            ],
         ];
 
-        foreach ($data as [$nama, $bahan, $ukuran, $harga]) {
-            Perabot::create([
-                'nama_perabot' => $nama,
-                'bahan'        => $bahan,
-                'ukuran'       => $ukuran,
-                'harga'        => $harga,
-            ]);
+        foreach ($users as $user) {
+            User::updateOrCreate(
+                ['username' => $user['username']],
+                $user
+            );
+        }
+    }
+
+    private function seedPerabot(): void
+    {
+        $perabot = [
+            [
+                'nama_perabot' => 'Sofa Minimalis 3 Dudukan',
+                'bahan'        => 'Kayu Jati & Kain Linen',
+                'ukuran'       => '200 x 85 x 80 cm',
+                'harga'        => 3500000,
+            ],
+            [
+                'nama_perabot' => 'Meja Makan Set 6 Kursi',
+                'bahan'        => 'Kayu Mahoni',
+                'ukuran'       => '160 x 90 x 75 cm',
+                'harga'        => 4750000,
+            ],
+            [
+                'nama_perabot' => 'Lemari Pakaian 3 Pintu',
+                'bahan'        => 'Kayu MDF Laminasi',
+                'ukuran'       => '150 x 55 x 200 cm',
+                'harga'        => 2850000,
+            ],
+            [
+                'nama_perabot' => 'Rak Buku Industrial',
+                'bahan'        => 'Besi Hollow & Kayu Pinus',
+                'ukuran'       => '80 x 30 x 180 cm',
+                'harga'        => 1250000,
+            ],
+            [
+                'nama_perabot' => 'Tempat Tidur Queen Size',
+                'bahan'        => 'Kayu Jati',
+                'ukuran'       => '160 x 200 cm',
+                'harga'        => 5200000,
+            ],
+            [
+                'nama_perabot' => 'Meja Kerja Lipat',
+                'bahan'        => 'Kayu Pinus',
+                'ukuran'       => '100 x 50 x 75 cm',
+                'harga'        => 650000,
+            ],
+        ];
+
+        foreach ($perabot as $item) {
+            Perabot::updateOrCreate(
+                ['nama_perabot' => $item['nama_perabot']],
+                $item
+            );
         }
     }
 }
